@@ -207,25 +207,29 @@ newgrp docker
 
 Read more at https://docs.docker.com/engine/install/ubuntu/
 
-# Install Perplexica
+# Install Vane (formerly Perplexica)
 
 Run in terminal:
 
 ```
 sudo apt install -y git
-git clone https://github.com/ItzCrazyKns/Perplexica.git
-cd Perplexica
-docker build -t perplexica .
-docker run -d --restart unless-stopped -p 3000:3000 -p 4000:8080 -v perplexica-data:/home/perplexica/data -v perplexica-uploads:/home/perplexica/uploads --name perplexica perplexica
+git clone https://github.com/ItzCrazyKns/Vane.git
+cd Vane
+docker build -t vane .
+docker run -d --restart unless-stopped -p 3000:3000 -v vane-data:/home/vane/data --name vane vane
 ```
 
-To open Perplexica and set up providers, run:
+To open Vane and set up providers, run:
 
 > open http://localhost:3000
 
-To open SearXNG, run:
+SearXNG is bundled into the image and runs inside the container, so there is no separate
+SearXNG to open on the host any more. Background on the SearXNG settings that matter, and on
+the "answer with no sources and no error" failure mode, is here:
+https://vaneai.org/searxng/
 
-> open http://localhost:4000
+A step-by-step install write-up with a check for each step is here:
+https://vaneai.org/install/ — not affiliated with the Vane project, just independent notes.
 
 # Install Ollama
 
@@ -446,7 +450,7 @@ To use one of them, e.g.:
 
 ## Test with SearXNG
 
-SearXNG is automatically installed with Perplexica, to get real-time information, e.g.:
+SearXNG is automatically installed with Vane, to get real-time information, e.g.:
 
 > ai -t search/searxng Give me news updates in London today.
 
